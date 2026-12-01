@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>카카오T - 빠르고 안전한 이동의 시작</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kakao: {
+              yellow: '#FEE500',
+              yellowHover: '#E5CE00',
+              dark: '#191919',
+              slate: '#1A1C23',
+              cardDark: '#252833',
+              accent: '#FFCD00'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes pulse-subtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s infinite ease-in-out;
+    }
+    .glass-dark {
+      background: rgba(25, 25, 25, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+    /* Custom Slider Styling */
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #FEE500;
+      border: 3px solid #191919;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 selection:bg-kakao-yellow selection:text-slate-900">
+
+  <!-- ================= 1. NAVIGATION BAR ================= -->
+  <nav class="sticky top-0 z-50 glass-dark text-white border-b border-slate-800 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 bg-kakao-yellow rounded-xl flex items-center justify-center font-black text-kakao-dark text-xl shadow-md group-hover:scale-105 transition-transform">
+          T
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg leading-none tracking-tight">카카오<span class="text-kakao-yellow">T</span></span>
+          <span class="text-[10px] text-slate-400 font-medium tracking-wider">MOBILITY PLATFORM</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#services" class="hover:text-kakao-yellow transition-colors">주요 서비스</a>
+        <a href="#bento" class="hover:text-kakao-yellow transition-colors">장점 &amp; 기술력</a>
+        <a href="#calculator" class="hover:text-kakao-yellow transition-colors">요금/혜택 계산기</a>
+        <a href="#metrics" class="hover:text-kakao-yellow transition-colors">검증된 성과</a>
+      </div>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openModal()" class="bg-kakao-yellow hover:bg-kakao-yellowHover text-kakao-dark font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 flex items-center gap-2">
+          <i class="fa-solid fa-ticket"></i>
+          <span>3,000원 쿠폰받기</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <section class="relative bg-kakao-slate text-white pt-12 pb-20 overflow-hidden">
+    <!-- Ambient Glow Background -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-kakao-yellow/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-kakao-yellow text-xs font-bold shadow-sm">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>2030 필수 이동 파트너 • AI 최적 배차 지원</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            길 위에서 기다리는 시간은 <span class="text-kakao-yellow underline decoration-kakao-yellow/40 decoration-wavy underline-offset-8">0분.</span><br>
+            원하는 순간, 바로 출발하는 카카오T
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
+            승차 거부 없는 <strong class="text-white font-semibold underline decoration-kakao-yellow">빠르고 안전한 즉시 배차</strong>부터 피크타임 불안감을 없애주는 <strong class="text-white font-semibold">100% 사전 예약</strong>까지! 카카오T 하나로 스마트하게 이동하세요.
+          </p>
+
+          <!-- Key Stat Badges Grid -->
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-2xl text-center">
+              <div class="text-kakao-yellow text-xl sm:text-2xl font-black">+15%</div>
+              <div class="text-slate-400 text-xs font-medium mt-0.5">월간 사용자(MAU)</div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-2xl text-center">
+              <div class="text-kakao-yellow text-xl sm:text-2xl font-black">+20%</div>
+              <div class="text-slate-400 text-xs font-medium mt-0.5">예약 호출 이용률</div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/80 p-3.5 rounded-2xl text-center">
+              <div class="text-emerald-400 text-xl sm:text-2xl font-black">3,000원</div>
+              <div class="text-slate-400 text-xs font-medium mt-0.5">첫 탑승 즉시 할인</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Fare / ETA Simulator Widget Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-kakao-cardDark border border-slate-700 rounded-3xl p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-4 mb-4">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-kakao-yellow"></i>
+                <h3 class="font-bold text-base text-white">실시간 예상 요금 &amp; ETA 조회</h3>
+              </div>
+              <span class="text-xs text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">실시간 연동</span>
+            </div>
+
+            <!-- Route Inputs -->
+            <div class="space-y-3 mb-5">
+              <div class="relative">
+                <i class="fa-solid fa-circle text-emerald-400 text-[10px] absolute left-3.5 top-3.5"></i>
+                <input type="text" id="origin" value="강남역 2번 출구" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-kakao-yellow">
+              </div>
+              <div class="relative">
+                <i class="fa-solid fa-location-dot text-rose-500 text-xs absolute left-3.5 top-3.5"></i>
+                <input type="text" id="destination" value="판교역 1번 출구" class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-kakao-yellow">
+              </div>
+            </div>
+
+            <!-- Ride Option Selection Tabs -->
+            <div class="grid grid-cols-3 gap-2 mb-5">
+              <button onclick="selectRide('standard')" id="btn-standard" class="ride-btn bg-slate-800 border-2 border-kakao-yellow p-3 rounded-xl text-center transition-all">
+                <div class="text-xs text-slate-300 font-semibold">일반택시</div>
+                <div class="text-kakao-yellow font-bold text-sm mt-1">약 16,800원</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">3분내 도착</div>
+              </button>
+
+              <button onclick="selectRide('venti')" id="btn-venti" class="ride-btn bg-slate-800 border border-slate-700 p-3 rounded-xl text-center hover:border-slate-500 transition-all">
+                <div class="text-xs text-slate-300 font-semibold">벤티 (대형)</div>
+                <div class="text-white font-bold text-sm mt-1">약 21,500원</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">쾌적한 밴</div>
+              </button>
+
+              <button onclick="selectRide('black')" id="btn-black" class="ride-btn bg-slate-800 border border-slate-700 p-3 rounded-xl text-center hover:border-slate-500 transition-all">
+                <div class="text-xs text-slate-300 font-semibold">블랙 (고급)</div>
+                <div class="text-white font-bold text-sm mt-1">약 32,000원</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">의전급 세단</div>
+              </button>
+            </div>
+
+            <!-- Discount Applied Box -->
+            <div id="discount-banner" class="bg-emerald-950/60 border border-emerald-600/50 rounded-xl p-3 flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-gift text-emerald-400"></i>
+                <span class="text-xs text-emerald-200 font-medium">첫 탑승 웰컴 쿠폰 적용 대상</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-400">-3,000원 혜택</span>
+            </div>
+
+            <button onclick="openModal()" class="w-full bg-kakao-yellow hover:bg-kakao-yellowHover text-kakao-dark font-extrabold text-base py-3.5 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-taxi"></i>
+              <span id="call-btn-text">할인 적용 받아 13,800원에 부르기</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. BENTO GRID SECTION (ADVANTAGES & SOLUTIONS) ================= -->
+  <section id="bento" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-bold text-slate-500 uppercase tracking-widest bg-slate-200 px-3 py-1 rounded-full">ADVANTAGES &amp; SOLUTIONS</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-3">
+        택시 탈 때 겪던 단점은 없애고,<br>
+        <span class="text-amber-500 underline decoration-kakao-yellow decoration-4">안전함과 빠른 연결</span>을 극대화했습니다.
+      </h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">
+        더 이상 추운 길거리에서 잡히지 않는 택시를 기다리지 마세요. 카카오T AI 배차가 가장 가까운 차를 빠르게 연결합니다.
+      </p>
+    </div>
+
+    <!-- Bento Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+      <!-- Bento Item 1: Large Core Feature (Span 7) -->
+      <div class="md:col-span-7 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+        <div class="relative z-10">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-5">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">핵심 장점 01</span>
+          <h3 class="text-2xl font-bold text-slate-900 mt-1 mb-3">승차 거부 없는 빠르고 안전한 AI 배차</h3>
+          <p class="text-slate-600 text-sm leading-relaxed max-w-lg">
+            목적지를 입력하기 전에 AI 스마트 알고리즘이 탑승자와 가장 적합한 차량을 즉시 연결합니다. 심야 시간대나 우천 시에도 승차 거부 걱정 없이 안심하고 탑승할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-slate-900 text-white p-4 rounded-2xl flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-kakao-yellow text-slate-900 flex items-center justify-center font-bold">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400">평균 배차 완료 시간</div>
+              <div class="text-sm font-bold text-white">전국 평균 12초 이내</div>
+            </div>
+          </div>
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2.5 py-1 rounded-md font-semibold">배차 성공률 98.4%</span>
+        </div>
+      </div>
+
+      <!-- Bento Item 2: 100% Booking Service (Span 5) -->
+      <div class="md:col-span-5 bg-kakao-slate text-white rounded-3xl p-8 border border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <div class="w-12 h-12 bg-kakao-yellow/20 text-kakao-yellow rounded-2xl flex items-center justify-center text-xl font-bold mb-5">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <span class="text-xs font-bold text-kakao-yellow uppercase tracking-wider">단점 완화 솔루션</span>
+          <h3 class="text-2xl font-bold text-white mt-1 mb-3">피크타임 불안 제로! 100% 예약 호출</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            공항 이동, 중요한 미팅, 이른 아침 비행기 타러 갈 때! 원하는 시간에 맞춰 택시가 집 앞까지 미리 대기합니다.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+          <span class="text-xs text-slate-400">예약 이용 만족도</span>
+          <span class="text-sm font-bold text-kakao-yellow">★ 4.9 / 5.0</span>
+        </div>
+      </div>
+
+      <!-- Bento Item 3: Realtime Location Sharing (Span 5) -->
+      <div class="md:col-span-5 bg-emerald-900/10 border border-emerald-200 rounded-3xl p-8 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-5">
+            <i class="fa-solid fa-location-arrow"></i>
+          </div>
+          <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">안심 서비스</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">1초 안심 위치 공유</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            늦은 밤 귀갓길, 가족이나 친구 카카오톡으로 탑승한 차량 번호와 이동 경로를 실시간 공유하세요.
+          </p>
+        </div>
+
+        <div class="mt-6 bg-white p-3 rounded-2xl border border-emerald-100 flex items-center gap-3">
+          <i class="fa-solid fa-comment text-yellow-500 text-xl"></i>
+          <span class="text-xs text-slate-700 font-medium">"부모님께 안심 위치 공유 알림이 전송되었습니다."</span>
+        </div>
+      </div>
+
+      <!-- Bento Item 4: Diverse Lineup (Span 7) -->
+      <div class="md:col-span-7 bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-5">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">맞춤형 이동</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1 mb-2">상황별 맞춤 라인업 (벤티, 블랙, 펫)</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            짐이 많은 여행길에는 대형 승합차 <strong>벤티</strong>, 비즈니스 격식엔 프리미엄 세단 <strong>블랙</strong>, 반려동물과 함께일 땐 <strong>펫</strong> 선택이 가능합니다.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-4 gap-2 text-center text-xs font-semibold">
+          <div class="bg-slate-100 p-2.5 rounded-xl text-slate-700">🚕 일반택시</div>
+          <div class="bg-amber-50 text-amber-800 p-2.5 rounded-xl border border-amber-200">🚐 벤티</div>
+          <div class="bg-slate-900 text-white p-2.5 rounded-xl">🚘 블랙</div>
+          <div class="bg-emerald-50 text-emerald-800 p-2.5 rounded-xl border border-emerald-200">🐶 펫</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 4. INTERACTIVE FARE & BENEFIT CALCULATOR ================= -->
+  <section id="calculator" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold text-kakao-yellow uppercase tracking-widest">CALCULATOR &amp; BENEFIT</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">월간 이용 혜택 모의 계산기</h2>
+        <p class="text-slate-400 text-sm mt-2">월 탑승 횟수를 조절해 카카오T 쿠폰 및 포인트 적립 혜택을 확인해보세요.</p>
+      </div>
+
+      <div class="bg-slate-800 border border-slate-700 rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        
+        <!-- Controls Column -->
+        <div class="md:col-span-6 space-y-6">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="text-sm font-semibold text-slate-300">한 달 택시 탑승 횟수</label>
+              <span id="ride-count-label" class="text-xl font-black text-kakao-yellow">5 회</span>
+            </div>
+            <input type="range" id="ride-slider" min="1" max="20" value="5" oninput="updateCalculator()" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+              <span>1회</span>
+              <span>10회</span>
+              <span>20회</span>
+            </div>
+          </div>
+
+          <!-- Benefits List Breakdown -->
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between text-xs bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🎁 첫 탑승 웰컴 쿠폰</span>
+              <span class="font-bold text-emerald-400">3,000원 할인</span>
+            </div>
+            <div class="flex items-center justify-between text-xs bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <span class="text-slate-300">🌙 심야/퇴근길 적립 포인트</span>
+              <span id="point-benefit" class="font-bold text-kakao-yellow">5,000 P</span>
+            </div>
+            <div class="flex items-center justify-between text-xs bg-slate-900/80 p-3 rounded-xl border border-slate-700">
+              <span class="text-slate-300">✈️ 예약 서비스 이용 5% 할인</span>
+              <span id="booking-benefit" class="font-bold text-blue-400">2,500원</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Card Column -->
+        <div class="md:col-span-6 bg-kakao-cardDark border border-kakao-yellow/30 rounded-2xl p-6 text-center relative overflow-hidden">
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">이번 달 예상 총 혜택액</div>
+          <div id="total-savings" class="text-4xl sm:text-5xl font-black text-kakao-yellow tracking-tight mb-2">
+            10,500 원
+          </div>
+          <p class="text-xs text-slate-400 mb-6">쿠폰 할인가 + 카카오T 포인트 적립 합산 기준</p>
+
+          <button onclick="openModal()" class="w-full bg-kakao-yellow hover:bg-kakao-yellowHover text-kakao-dark font-extrabold text-sm py-3 rounded-xl shadow-md transition-all">
+            혜택 패키지 즉시 다운로드
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. KEY METRICS & SOCIAL PROOF ================= -->
+  <section id="metrics" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold text-amber-600 uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-full">REAL REVIEWS &amp; STATS</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-3">숫자로 검증된 이동의 편의성</h2>
+    </div>
+
+    <!-- User Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+          "이른 아침 비행기라 택시 안 잡힐까 봐 조마조마했는데, 미리 예약 호출해두니 기사님이 10분 먼저 도착해 대기해 주셨어요!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center font-bold text-xs text-slate-600">최OO</div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">20대 대학생</div>
+            <div class="text-[10px] text-slate-400">공항 예약 호출 이용자</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+          "야근하고 늦은 밤 귀가할 때 부모님 카톡으로 1초 안심 위치 공유 보낼 수 있어서 정말 안심돼요. 탑승도 빠르고 안전합니다."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center font-bold text-xs text-slate-600">김OO</div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">20대 직장인</div>
+            <div class="text-[10px] text-slate-400">심야 귀가 자주 이용</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+          "짐이 많아서 일반 택시는 좁았는데 벤티 불러서 편하게 갔습니다. 자동 결제라 내릴 때 카드 안 찾아도 돼서 편해요."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-slate-200 rounded-full flex items-center justify-center font-bold text-xs text-slate-600">박OO</div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">30대 패밀리</div>
+            <div class="text-[10px] text-slate-400">벤티 대형택시 이용자</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. FOOTER ================= -->
+  <footer class="bg-kakao-slate text-slate-400 text-xs py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 bg-kakao-yellow rounded-lg flex items-center justify-center font-black text-kakao-dark text-sm">T</div>
+          <span class="text-white font-bold text-sm">카카오모빌리티 Kakao T</span>
+        </div>
+        <div class="flex gap-6 text-slate-400">
+          <a href="#" class="hover:text-white">서비스 이용약관</a>
+          <a href="#" class="hover:text-white font-bold">개인정보 처리방침</a>
+          <a href="#" class="hover:text-white">고객센터</a>
+        </div>
+      </div>
+      <p class="text-slate-500 text-center sm:text-left leading-relaxed">
+        본 페이지는 카카오T 앱 홍보 기획안을 바탕으로 제작된 프로토타입 웹 화면입니다.<br>
+        Copyright © Kakao Mobility Corp. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= 7. FIXED STICKY CALL-TO-ACTION BAR ================= -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 glass-dark border-t border-slate-800 p-3 sm:p-4">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+      <div class="hidden sm:flex items-center gap-3">
+        <div class="w-10 h-10 bg-kakao-yellow rounded-xl flex items-center justify-center text-kakao-dark font-black text-lg">
+          T
+        </div>
+        <div>
+          <div class="text-white text-sm font-bold">오늘 첫 탑승 3,000원 할인 혜택</div>
+          <div class="text-slate-400 text-xs">버튼 클릭 한 번으로 앱 실행 및 즉시 쿠폰 적용</div>
+        </div>
+      </div>
+
+      <button onclick="openModal()" class="w-full sm:w-auto flex-1 sm:flex-none bg-kakao-yellow hover:bg-kakao-yellowHover text-kakao-dark font-black text-sm px-8 py-3.5 rounded-xl shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2 animate-pulse-subtle">
+        <i class="fa-solid fa-gift"></i>
+        <span>3,000원 할인 쿠폰 즉시 받기</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PROMOTION COUPON MODAL ================= -->
+  <div id="coupon-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative animate-in fade-in zoom-in duration-200">
+      <button onclick="closeModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-ticket"></i>
+      </div>
+
+      <h3 class="text-xl font-black text-slate-900">웰컴 3,000원 쿠폰 지급 완료!</h3>
+      <p class="text-slate-600 text-xs mt-2">
+        카카오T 앱 첫 결제 시 자동으로 3,000원이 즉시 차감 적용됩니다.
+      </p>
+
+      <div class="my-6 bg-slate-100 border border-dashed border-amber-400 p-4 rounded-2xl">
+        <div class="text-xs text-slate-500">발급된 쿠폰 번호</div>
+        <div class="text-lg font-black text-slate-900 tracking-widest mt-1">KAKAOT-3000-WELC</div>
+      </div>
+
+      <button onclick="closeModal()" class="w-full bg-kakao-yellow text-kakao-dark font-extrabold text-sm py-3 rounded-xl hover:bg-kakao-yellowHover transition-colors">
+        카카오T 앱 열고 호출하기
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Ride Option Calculator Simulation
+    const ridePrices = {
+      standard: { name: '일반택시', price: 16800, text: '할인 적용 받아 13,800원에 부르기' },
+      venti: { name: '벤티 (대형)', price: 21500, text: '할인 적용 받아 18,500원에 부르기' },
+      black: { name: '블랙 (고급)', price: 32000, text: '할인 적용 받아 29,000원에 부르기' }
+    };
+
+    function selectRide(type) {
+      document.querySelectorAll('.ride-btn').forEach(btn => {
+        btn.classList.remove('border-2', 'border-kakao-yellow');
+        btn.classList.add('border-slate-700');
+      });
+
+      const selectedBtn = document.getElementById('btn-' + type);
+      selectedBtn.classList.add('border-2', 'border-kakao-yellow');
+      selectedBtn.classList.remove('border-slate-700');
+
+      document.getElementById('call-btn-text').innerText = ridePrices[type].text;
+    }
+
+    // Monthly Benefit Calculator
+    function updateCalculator() {
+      const rides = parseInt(document.getElementById('ride-slider').value);
+      document.getElementById('ride-count-label').innerText = rides + ' 회';
+
+      const welcomeCoupon = 3000;
+      const points = rides * 1000;
+      const bookingDiscount = Math.floor(rides * 500);
+      const total = welcomeCoupon + points + bookingDiscount;
+
+      document.getElementById('point-benefit').innerText = points.toLocaleString() + ' P';
+      document.getElementById('booking-benefit').innerText = bookingDiscount.toLocaleString() + '원';
+      document.getElementById('total-savings').innerText = total.toLocaleString() + ' 원';
+    }
+
+    // Modal Control
+    function openModal() {
+      document.getElementById('coupon-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('coupon-modal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

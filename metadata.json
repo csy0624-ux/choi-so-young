@@ -1,0 +1,6 @@
+{
+  "name": "카카오T 3D 모빌리티 쇼케이스",
+  "description": "카카오택시(일반택시, 벤티, 블랙) 3D 모델 인터랙티브 뷰어 및 AI 배차·요금 시뮬레이터",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
